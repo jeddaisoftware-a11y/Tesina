@@ -1,0 +1,104 @@
+
+\documentclass[letterpaper,12pt,oneside]{book}
+
+% 1. MÁRGENES Y DISTANCIAS (Requisito 2.1 y 2.2)
+\usepackage[top=2.5cm, left=3cm, right=2.5cm, bottom=2.5cm, headheight=1.25cm, footskip=1.25cm]{geometry}
+
+% IDIOMA Y CARACTERES
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
+
+% CONFIGURACIÓN PARA CENTRAR TÍTULO DE BIBLIOGRAFÍA Y CAMBIAR NOMBRE
+\addto\captionsspanish{\renewcommand{\bibname}{\centering Referencias}}
+
+% 2. FORMATO DE FIGURAS Y TABLAS (Requisito 2.6.4)
+\usepackage[font=small, labelfont=bf]{caption} 
+\DeclareCaptionFont{tenpt}{\fontsize{10}{12}\selectfont}
+\captionsetup{font=tenpt} 
+
+% CAMBIO DE "Figura" A "Fig." (Requisito 2.6.4)
+\addto\captionsspanish{\renewcommand{\figurename}{Fig.}}
+
+\usepackage{graphicx}
+\graphicspath{{./Images/}} 
+\usepackage{xcolor}
+
+% 3. FUENTE ARIAL 12pt (Requisito 2.6.1)
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{parskip} 
+
+% INTERLINEADO A 1.5 (Requisito 2.3)
+\usepackage{setspace}
+\onehalfspacing 
+
+% 4. JERARQUÍA DE TÍTULOS (Requisito 2.6.2)
+\usepackage{titlesec}
+\titleformat{\chapter}[block]{\bfseries\fontsize{14}{16}\selectfont\centering}{Capítulo \thechapter. }{0.5em}{}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt} 
+
+\titleformat{\section}{\bfseries\fontsize{12}{14}\selectfont}{\thesection}{1em}{}
+\titleformat{\subsection}{\bfseries\fontsize{12}{14}\selectfont}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\bfseries\fontsize{12}{14}\selectfont}{\thesubsubsection}{1em}{}
+
+% 5. CONFIGURACIÓN DE ENCABEZADOS (Requisito 2.2)
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{Capítulo \thechapter. #1}{}} 
+\fancyhead[L]{\small\nouppercase{\leftmark}} 
+\fancyfoot[C]{\thepage} 
+\renewcommand{\headrulewidth}{0.5pt} 
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[L]{\small\nouppercase{\leftmark}}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0.5pt}
+}
+
+% 6. PROFUNDIDAD DE NUMERACIÓN (Requisito 2.8) 
+\setcounter{tocdepth}{4}
+\setcounter{secnumdepth}{4}
+
+\usepackage{hyperref}
+\usepackage{apacite} 
+
+% ==========================================
+% INICIO DEL DOCUMENTO
+% ==========================================
+\begin{document}
+
+% --- SECCIÓN PRELIMINAR (Numeración Romana i, ii, iii...) ---
+\pagenumbering{roman} 
+\pagestyle{empty} 
+\include{Pretexto/portada}
+
+\pagestyle{plain} 
+\include{Pretexto/agradecimientos}
+
+\clearpage
+% ÍNDICES (Requisitos 3.4, 3.5, 3.6)
+\tableofcontents 
+\listoftables      
+\listoffigures     
+
+\clearpage
+
+% --- CUERPO DEL TRABAJO (Numeración Arábiga 1, 2, 3...) ---
+\pagenumbering{arabic} 
+\pagestyle{fancy}
+
+\include{Intro/intro}
+\include{Capitulo1/capitulo1} 
+\include{Capitulo2/capitulo2} 
+\include{Capitulo3/capitulo3} % <--- Nuevo Capítulo Agregado
+
+% --- REFERENCIAS (Requisito 3.14) ---
+\clearpage
+\addcontentsline{toc}{chapter}{Referencias}
+\bibliographystyle{apacite}
+\bibliography{References/predoc}
+
+\end{document}
